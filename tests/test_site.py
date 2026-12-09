@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 PHONE_HREF = "tel:+33781631578"
 EMAIL = "simonlaugueux@proton.me"
-SECTIONS = ["accueil", "univers", "contact"]  # « formules » est masquée (commentée)
+SECTIONS = ["accueil", "univers", "carte", "contact"]  # « formules » est masquée (commentée)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
         "link", "meta", "source", "track", "wbr"}
 
@@ -301,12 +301,45 @@ class TestContenu(unittest.TestCase):
         self.assertEqual((premier.tag, premier.attrs.get("class")), ("aside", "annonce"))
         self.assertEqual(premier.attrs.get("aria-label"), "Annonce")
         texte = premier.text()
-        for extrait in ("Bonjour à tous, le site sera prêt courant octobre.",
-                        "carte des vins", "réserver une dégustation", "À bientôt."):
+        for extrait in ("Bonjour à tous,", "La carte des vins est enfin en ligne",
+                        "fêtes de Noël", "accords mets et vins", "idées de cadeaux",
+                        "Bonne dégustation"):
             self.assertIn(extrait, texte)
         self.assertIn(EMAIL, texte)
         self.assertEqual(len(self.liens("mailto:", premier)), 1)
         self.assertEqual(len(self.liens(PHONE_HREF, premier)), 1)
+
+    def test_carte_des_vins_complete(self):
+        # Chaque vin et son prix, dans l'ordre de assets/docs/carte-des-vins-decembre-2026.pdf
+        attendu = [
+            ("Serpent à plumes rouge 2024", "18 €"), ("Trepotz 2024", "20 €"),
+            ("Vignes noires 2023", "32 €"), ("Butte rouge 2023", "46 €"),
+            ("Le Petit 2025", "12 €"), ("L'Atout 2020", "20 €"),
+            ("Le « 21 »", "24 €"), ("La Suite 2017", "26 €"), ("L'Envie 2024", "17 €"),
+            ("Serpent à plumes blanc 2025", "18 €"), ("Résurgences 2022", "32 €"),
+            ("La Pousse 2025", "14 €"), ("Blanc Sec 2025", "10 €"),
+            ("Chemin Blanc 2024", "20 €"), ("Couleur 2025", "13 €"), ("Rosé 2025", "8 €"),
+            ("Joker Blanc", "19 €"), ("Nyctalope", "21 €"), ("BIB 5 L rouge", "25 €"),
+            ("BIB 5 L rouge", "26 €"), ("Vermouth rosé 2024", "30 €"),
+        ]
+        carte = self.page.find("section", id="carte")
+        vins = [(li.find(cls="vin-nom").text(), li.find(cls="vin-prix").text())
+                for li in carte.find_all("li")]
+        self.assertEqual(vins, attendu)
+        titres = [h.text() for h in carte.find_all("h3")]
+        self.assertEqual(titres, ["Vins rouges", "Vins blancs secs", "Rosés", "Effervescents",
+                                  "BIB / Cubi",
+                                  "Vins fortifiés, mistelles, apéritifs & autres curiosités",
+                                  "Magnum", "Spiritueux"])
+
+    def test_carte_des_vins_telechargeable(self):
+        carte = self.page.find("section", id="carte")
+        lien = carte.find("a", href="assets/docs/carte-des-vins-decembre-2026.pdf")
+        self.assertIsNotNone(lien)
+        self.assertIn("Carte des Vins et autres Délices Décembre 2026", lien.text())
+        self.assertTrue((ROOT / "assets/docs/carte-des-vins-decembre-2026.pdf").is_file())
+        annonce = self.page.find("aside", cls="annonce")
+        self.assertIsNotNone(annonce.find("a", href="#carte"), "le bandeau renvoie à la carte")
 
     def test_barriere_de_chantier_au_dessus_de_l_annonce(self):
         annonce = self.page.find("aside", cls="annonce")

@@ -55,6 +55,7 @@
       </button>
       <ul class="nav-liste" id="menu">
         <li><a href="#univers">L'univers</a></li>
+        <li><a href="#carte">La carte</a></li>
         <!-- <li><a href="#formules">Formules</a></li> -->
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -65,12 +66,14 @@
     <aside class="annonce" aria-label="Annonce">
       <div class="conteneur">
         <img class="annonce-barriere" src="assets/img/barriere.svg" alt="" width="160" height="96">
-        <p>Bonjour à tous, le site sera prêt courant octobre. Si vous souhaitez connaitre la carte des vins ou réserver une dégustation, n'hésitez pas à me contacter par mail ou téléphone.</p>
+        <p>Bonjour à tous,</p>
+        <p>La <a class="annonce-lien-texte" href="#carte">carte des vins</a> est enfin en ligne&nbsp;! Ce sera un plaisir de vous approvisionner de jolis vins pour les fêtes de Noël.</p>
+        <p>N'hésitez pas à me contacter pour des conseils sur des accords mets et vins pour les repas, et pour des idées de cadeaux selon les goûts de la personne et le désir d'offrir une bouteille qui perdurera dans le temps.</p>
         <p class="annonce-contact">
           <a href="mailto:simonlaugueux@proton.me?subject=Carte%20des%20vins%20%2F%20d%C3%A9gustation">simonlaugueux@proton.me</a>
           <a href="tel:+33781631578">07&nbsp;81&nbsp;63&nbsp;15&nbsp;78</a>
         </p>
-        <p>À bientôt.</p>
+        <p>Bonne dégustation&nbsp;!</p>
       </div>
     </aside>
 
@@ -109,6 +112,119 @@
             <p>Un moment convivial et accessible, que l'on soit novice ou amateur éclairé.</p>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Carte des vins : chaque vin est un <li> (nom, détails, prix). Le PDF téléchargeable est dans assets/docs/. -->
+    <section id="carte" class="section section-camel reveal" aria-labelledby="titre-carte">
+      <div class="conteneur">
+        <div class="separateur" aria-hidden="true"></div>
+        <h2 id="titre-carte">Carte des vins &amp; autres délices</h2>
+        <p class="carte-date">Décembre 2026</p>
+        <p class="intro">Tous les vins de la carte sont issus de l'agriculture biologique. Les prix sont TTC, livraison comprise.</p>
+        <p class="carte-telechargement">
+          <a class="bouton bouton-principal" href="assets/docs/carte-des-vins-decembre-2026.pdf">Carte des Vins et autres Délices Décembre 2026<span class="carte-format">&nbsp;(PDF)</span></a>
+        </p>
+
+        <div class="carte">
+          <article class="carte-rubrique">
+            <h3>Vins rouges</h3>
+            <h4>Domaine la Calmette</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">Serpent à plumes rouge 2024</span> <span class="vin-details"><i>VDF</i> (Malbec)</span></span> <span class="vin-prix">18&nbsp;€</span></li>
+              <li><span class="vin"><span class="vin-nom">Trepotz 2024</span> <span class="vin-details"><i>AOP Cahors</i> (Malbec)</span></span> <span class="vin-prix">20&nbsp;€</span></li>
+              <li><span class="vin"><span class="vin-nom">Vignes noires 2023</span> <span class="vin-details"><i>AOP Cahors</i> (Malbec)</span></span> <span class="vin-prix">32&nbsp;€</span></li>
+              <li><span class="vin"><span class="vin-nom">Butte rouge 2023</span> <span class="vin-details"><i>VDF</i> (Malbec)</span></span> <span class="vin-prix">46&nbsp;€</span></li>
+            </ul>
+            <h4>Domaine Lafage, Kévin Barbet <span class="producteur-note">paysan-vigneron en biodynamie</span></h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">Le Petit 2025</span> <span class="vin-details"><i>IGP Tarn-et-Garonne</i> (Gamay)</span></span> <span class="vin-prix">12&nbsp;€</span></li>
+              <li><span class="vin"><span class="vin-nom">L'Atout 2020</span> <span class="vin-details"><i>VDF</i> (Cabernet Franc)</span></span> <span class="vin-prix">20&nbsp;€</span></li>
+              <li><span class="vin"><span class="vin-nom">Le «&nbsp;21&nbsp;»</span> <span class="vin-details"><i>VDF</i> (Tannat), assemblage de trois millésimes</span></span> <span class="vin-prix">24&nbsp;€</span></li>
+              <li><span class="vin"><span class="vin-nom">La Suite 2017</span> <span class="vin-details"><i>VDF</i> (Cabernet, Côt, Merlot)</span></span> <span class="vin-prix">26&nbsp;€</span></li>
+            </ul>
+            <h4>Château Haut-Monplaisir</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">L'Envie 2024</span> <span class="vin-details"><i>AOP Cahors</i> (Malbec)</span></span> <span class="vin-prix">17&nbsp;€</span></li>
+            </ul>
+          </article>
+
+          <article class="carte-rubrique">
+            <h3>Vins blancs secs</h3>
+            <h4>Domaine la Calmette</h4>
+            <ul class="vins">
+              <li class="vin-epuise"><span class="vin"><span class="vin-nom"><del>Serpent à plumes blanc 2025</del></span> <span class="vin-details">épuisé</span></span> <span class="vin-prix"><del>18&nbsp;€</del></span></li>
+              <li><span class="vin"><span class="vin-nom">Résurgences 2022</span> <span class="vin-details"><i>VDF</i> (Noual, Sauvignon et autres)</span></span> <span class="vin-prix">32&nbsp;€</span></li>
+            </ul>
+            <h4>Domaine Lafage, Kévin Barbet</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">La Pousse 2025</span> <span class="vin-details"><i>VDF</i> (Sauvignon)</span></span> <span class="vin-prix">14&nbsp;€</span></li>
+            </ul>
+            <h4>Château Haut-Monplaisir</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">Blanc Sec 2025</span> <span class="vin-details"><i>VDF</i> (Chardonnay – Viognier)</span></span> <span class="vin-prix">10&nbsp;€</span></li>
+              <li><span class="vin"><span class="vin-nom">Chemin Blanc 2024</span> <span class="vin-details"><i>IGP Côtes du Lot</i> (Chardonnay – Viognier)</span></span> <span class="vin-prix">20&nbsp;€</span></li>
+            </ul>
+          </article>
+
+          <article class="carte-rubrique">
+            <h3>Rosés</h3>
+            <h4>Domaine Lafage, Kévin Barbet</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">Couleur 2025</span> <span class="vin-details"><i>VDF</i></span></span> <span class="vin-prix">13&nbsp;€</span></li>
+            </ul>
+            <h4>Château Haut-Monplaisir</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">Rosé 2025</span> <span class="vin-details"><i>IGP Côtes du Lot</i></span></span> <span class="vin-prix">8&nbsp;€</span></li>
+            </ul>
+          </article>
+
+          <article class="carte-rubrique">
+            <h3>Effervescents</h3>
+            <h4>Domaine Lafage, Kévin Barbet</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">Joker Blanc</span> <span class="vin-details"><i>VDF</i> (blanc fine bulle), méthode champenoise</span></span> <span class="vin-prix">19&nbsp;€</span></li>
+            </ul>
+            <h4>Domaine la Calmette</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">Nyctalope</span> <span class="vin-details"><i>VDF</i> (rouge mousseux), vin mousseux de qualité extra-brut</span></span> <span class="vin-prix">21&nbsp;€</span></li>
+            </ul>
+          </article>
+
+          <article class="carte-rubrique">
+            <h3>BIB / Cubi</h3>
+            <h4>Château Haut-Monplaisir</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">BIB 5&nbsp;L rouge</span> <span class="vin-details"><i>VDF</i> (Malbec – Syrah)</span></span> <span class="vin-prix">25&nbsp;€</span></li>
+            </ul>
+            <h4>Domaine Lafage, Kévin Barbet</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">BIB 5&nbsp;L rouge</span> <span class="vin-details"><i>VDF</i></span></span> <span class="vin-prix">26&nbsp;€</span></li>
+            </ul>
+          </article>
+
+          <article class="carte-rubrique">
+            <h3>Vins fortifiés, mistelles, apéritifs &amp; autres curiosités</h3>
+            <h4>Domaine la Calmette</h4>
+            <ul class="vins">
+              <li><span class="vin"><span class="vin-nom">Vermouth rosé 2024</span></span> <span class="vin-prix">30&nbsp;€</span></li>
+            </ul>
+          </article>
+
+          <article class="carte-rubrique">
+            <h3>Magnum</h3>
+            <p>Sur demande.</p>
+            <h3>Spiritueux</h3>
+            <p>En cours de sélection&nbsp;!</p>
+          </article>
+        </div>
+
+        <div class="carte-notes">
+          <p><a href="#contact">N'hésitez pas à me contacter</a> pour plus de renseignements sur les vins, les spiritueux ainsi que sur les domaines viticoles et distilleries, et pour toute question qui vous taraude.</p>
+          <p>Il est possible que certains produits soient en rupture de stock, je m'en excuse d'avance. Certaines de ces cuvées sont produites en quantités limitées, ce qui reflète un travail artisanal et dépendant des aléas climatiques et biologiques.</p>
+          <p>Les prix sont TTC. La livraison est comprise dans le prix. Il y a une quantité minimum de commande en fonction de la distance de livraison. Me contacter pour plus d'informations ou pour un devis adapté.</p>
+          <p>Un même cépage a plusieurs noms, selon les régions et les époques. Le nom officiel et historique du Malbec est le Côt, connu sous le nom d'Auxerrois dans la région de Cahors&nbsp;: Malbec = Côt = Auxerrois.</p>
+        </div>
       </div>
     </section>
 
