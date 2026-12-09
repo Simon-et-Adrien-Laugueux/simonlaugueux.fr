@@ -230,6 +230,8 @@ a:hover { color: var(--chene); }
 
 .annonce a:hover { color: var(--parchemin); }
 
+.annonce .annonce-lien-texte { display: inline; min-height: 0; }
+
 .annonce :focus-visible { outline-color: var(--camel); }
 
 /* Hero */
@@ -356,6 +358,105 @@ a:hover { color: var(--chene); }
   display: inline-block;
   margin-left: 1rem;
   padding: 0.75rem 0;
+  color: var(--chene);
+  font-weight: 700;
+}
+
+/* Carte des vins */
+
+.carte-date {
+  margin-top: -0.25rem;
+  font-family: var(--police-titre);
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-weight: 600;
+}
+
+.carte-telechargement { margin-bottom: 2.5rem; }
+
+.carte-telechargement .bouton { display: inline-block; text-align: center; }
+
+.carte-format { font-weight: 400; }
+
+.carte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.carte-rubrique {
+  padding: 1.75rem;
+  border-radius: var(--rayon);
+  background: var(--parchemin);
+  box-shadow: var(--ombre);
+}
+
+.carte-rubrique h3 {
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--ocre);
+  color: var(--malbec);
+}
+
+.carte-rubrique h3:not(:first-child) { margin-top: 1.5rem; }
+
+.carte-rubrique h4 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.producteur-note {
+  display: block;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.carte-rubrique p { margin: 0; }
+
+.vins {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vins li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.vins li:last-child { border-bottom: 0; }
+
+.vin-nom {
+  display: block;
+  font-weight: 700;
+}
+
+.vin-details {
+  display: block;
+  font-size: 0.9375rem;
+}
+
+.vin-prix {
+  flex-shrink: 0;
+  font-family: var(--police-titre);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--malbec);
+  white-space: nowrap;
+}
+
+.vin-epuise .vin-details { font-style: italic; }
+
+.carte-notes {
+  max-width: 46rem;
+  margin-top: 2.5rem;
+}
+
+.carte-notes a {
   color: var(--chene);
   font-weight: 700;
 }

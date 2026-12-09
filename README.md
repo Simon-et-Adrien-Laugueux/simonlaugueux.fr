@@ -10,6 +10,7 @@ Site statique d'une seule page, publié avec GitHub Pages. Aucun outil à instal
 | `index.html` | Tout le contenu de la page |
 | `assets/css/style.css` | Couleurs, polices, mise en page |
 | `assets/js/main.js` | Menu mobile et animations (facultatif) |
+| `assets/docs/` | Carte des vins en PDF, téléchargeable depuis la section « Carte des vins » |
 | `assets/img/` | Icônes, texture bois, favicon, icône iPhone (`apple-touch-icon.png`), image de partage (`partage.jpg`) |
 | `assets/fonts/` | Polices Cormorant Garamond et Lato, hébergées sur le site (aucun appel à Google Fonts) |
 | `tools/og_image.py` | Régénère l'image de partage et l'icône iPhone à partir des modèles `tools/og-image.html` et `tools/icone.html` |
@@ -19,6 +20,12 @@ Site statique d'une seule page, publié avec GitHub Pages. Aucun outil à instal
 | `.htmlvalidate.json` | Configuration du validateur HTML |
 
 ## Modifier le contenu
+
+### Mettre à jour la carte des vins
+
+Section `id="carte"` de `index.html`. Chaque rubrique (rouges, blancs…) est un `<article class="carte-rubrique">`, chaque domaine un `<h4>`, chaque vin un `<li>` avec le nom (`vin-nom`), les détails (`vin-details`) et le prix (`vin-prix`, écrit `18&nbsp;€`). Un vin épuisé garde sa ligne, barrée (`<del>`), avec la classe `vin-epuise`.
+
+La version PDF à télécharger est `assets/docs/carte-des-vins-decembre-2026.pdf`. Pour une nouvelle carte : remplacer le PDF (en changeant le mois dans le nom de fichier et dans le texte du lien), mettre à jour les `<li>`, puis la liste `attendu` de `test_carte_des_vins_complete` dans `tests/test_site.py`.
 
 ### Modifier une formule ou un tarif
 
@@ -73,7 +80,7 @@ Les éléments suivants sont **provisoires** :
 
 - Textes de présentation (accroche, « L'univers », descriptions des formules).
 - Formules, durées et tailles de groupe. Tarifs non décidés : affichés « XX € ».
-- Bandeau d'annonce en haut de page (`<aside class="annonce">`, « le site sera prêt courant octobre ») : à retirer ou modifier une fois le site finalisé.
+- Bandeau d'annonce en haut de page (`<aside class="annonce">`, message de Noël 2026) : à modifier ou retirer après les fêtes.
 - Absence de photos : les illustrations SVG pourront être remplacées par de vraies photos.
 - Pas de lien WhatsApp pour l'instant.
 
