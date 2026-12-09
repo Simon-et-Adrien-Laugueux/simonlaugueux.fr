@@ -341,13 +341,6 @@ class TestContenu(unittest.TestCase):
         annonce = self.page.find("aside", cls="annonce")
         self.assertIsNotNone(annonce.find("a", href="#carte"), "le bandeau renvoie à la carte")
 
-    def test_barriere_de_chantier_au_dessus_de_l_annonce(self):
-        annonce = self.page.find("aside", cls="annonce")
-        premier = next(el for el in annonce.iter() if el.tag in ("img", "p"))
-        self.assertEqual(premier.tag, "img", "la barrière doit précéder le texte")
-        self.assertEqual(premier.attrs.get("src"), "assets/img/barriere.svg")
-        self.assertEqual(premier.attrs.get("alt"), "")
-
 CSS = ROOT / "assets" / "css" / "style.css"
 PALETTE = {
     "parchemin": "#F6EFE3", "camel": "#C19A6B", "ocre": "#CC7722",
@@ -515,7 +508,7 @@ class TestScript(unittest.TestCase):
             self.assertEqual("reveal" in classes, attendu, section.attrs["id"])
 
 IMG = ROOT / "assets" / "img"
-SVG_ATTENDUS = {"barrique", "verre", "grappe", "carafe", "bois", "douelles", "favicon", "barriere"}
+SVG_ATTENDUS = {"barrique", "verre", "grappe", "carafe", "bois", "douelles", "favicon"}
 
 
 def refs_locales(page):
@@ -563,7 +556,7 @@ class TestAssets(unittest.TestCase):
 
     def test_icones_decoratives(self):
         imgs = self.page.find_all("img")
-        self.assertEqual(len(imgs), 4)
+        self.assertEqual(len(imgs), 3)
         for img in imgs:
             self.assertEqual(img.attrs.get("alt"), "", img.attrs.get("src"))
             self.assertTrue(img.attrs.get("width") and img.attrs.get("height"))

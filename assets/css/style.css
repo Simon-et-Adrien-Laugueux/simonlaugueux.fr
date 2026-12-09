@@ -208,8 +208,6 @@ a:hover { color: var(--chene); }
   line-height: 1.5;
 }
 
-.annonce-barriere { margin-bottom: 1rem; }
-
 .annonce p { margin: 0 0 0.75rem; max-width: 46rem; }
 .annonce p:last-child { margin-bottom: 0; }
 
